@@ -95,10 +95,10 @@ class Valhalla:
             "units": "miles",
             "directions_type": "maneuvers",
         }
+        # No spaces: in a web address they become "+", which the public server cannot read.
+        text = json.dumps(query, separators=(",", ":"))
         try:
-            return get_json(
-                "The truck routing service", f"{settings.VALHALLA_URL}/route", {"json": json.dumps(query)}
-            )
+            return get_json("The truck routing service", f"{settings.VALHALLA_URL}/route", {"json": text})
         except UpstreamError as exc:
             if exc.body.get("error_code") in (171, 442):  # nothing nearby, or no path
                 raise PlannerError(NO_ROUTE) from exc

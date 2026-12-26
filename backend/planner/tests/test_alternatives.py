@@ -1,3 +1,5 @@
+import pytest
+
 from planner.alternatives import (
     backtrack_fraction,
     detour_points,
@@ -91,3 +93,20 @@ def test_a_second_closer_search_finds_the_third_route():
         return road(2 * (point[0] - 40))
 
     assert len(find_routes(FakeRouter([road(0)], detour), START, END)) == 3
+
+
+def test_truck_requests_contain_no_spaces(monkeypatch):
+    # The public Valhalla server answers "Failed to parse json request" when spaces arrive as "+".
+    from planner.errors import ProviderError
+    from planner.providers import routing
+
+    sent = []
+
+    def capture(service, url, params):
+        sent.append(params["json"])
+        raise routing.UpstreamError("stop here")
+
+    monkeypatch.setattr(routing, "get_json", capture)
+    with pytest.raises(ProviderError):
+        routing.Valhalla(40_000).alternatives(START, END)
+    assert " " not in sent[0]

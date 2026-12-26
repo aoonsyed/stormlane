@@ -4,6 +4,8 @@ Weather aware truck routing. Enter a trip, a departure time and a load weight. S
 truck routes, checks the weather at the time the truck will reach each checkpoint, and recommends
 the safest route.
 
+**Live app:** <https://stormlane-black.vercel.app>
+
 **Stack:** React, TypeScript, MapLibre · Django, Django REST Framework
 
 ## What it does
