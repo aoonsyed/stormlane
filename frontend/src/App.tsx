@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { ForecastBar } from "./components/ForecastBar";
+import { MapBoundary } from "./components/MapBoundary";
 import { Results } from "./components/Results";
 import { TripForm } from "./components/TripForm";
 import { useTripPlan } from "./hooks/useTripPlan";
@@ -51,17 +52,19 @@ export function App() {
         )}
       </aside>
       <main className="stage" aria-busy={loading}>
-        <Suspense fallback={null}>
-          <MapView
-            plan={plan}
-            forecast={forecast}
-            layer={layer}
-            selectedId={selectedId}
-            focus={focus}
-            timeline={timeline}
-            onSelect={select}
-          />
-        </Suspense>
+        <MapBoundary>
+          <Suspense fallback={null}>
+            <MapView
+              plan={plan}
+              forecast={forecast}
+              layer={layer}
+              selectedId={selectedId}
+              focus={focus}
+              timeline={timeline}
+              onSelect={select}
+            />
+          </Suspense>
+        </MapBoundary>
         {plan && (
           <ForecastBar
             timeline={timeline}
